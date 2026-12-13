@@ -1,6 +1,6 @@
 # Mobile Attendances
 
-![Odoo 17.0](https://img.shields.io/badge/Odoo-17.0-714B67) ![License LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue) ![Version 17.0.2.0.0](https://img.shields.io/badge/version-17.0.2.0.0-informational)
+![Odoo 17.0](https://img.shields.io/badge/Odoo-17.0-714B67) ![License LGPL-3](https://img.shields.io/badge/license-LGPL--3-blue) ![Version 17.0.2.1.0](https://img.shields.io/badge/version-17.0.2.1.0-informational)
 
 > Check in/out from the MobileDoo app with GPS, optional selfie and work areas (geofence).
 
