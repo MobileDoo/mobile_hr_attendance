@@ -5,6 +5,8 @@ method the web systray and the kiosk use, so overtime, custom constraints and
 customer overrides of that method keep working. History lists use the generic
 record service (`/mobile/api/v1/records/attendance/list`).
 """
+import base64
+import binascii
 from datetime import datetime, time, timedelta, timezone
 
 import pytz
@@ -277,6 +279,12 @@ class MobileAttendanceService(models.AbstractModel):
             raise UserError(_('Your location is required to check in or out. Please enable location services.'))
         if self._require_photo() and not photo:
             raise UserError(_('A photo is required to check in or out.'))
+        if photo:
+            # Read before checking in or out: a broken picture must not leave a half-done check.
+            try:
+                photo = base64.b64decode(photo, validate=True)
+            except (binascii.Error, ValueError, TypeError):
+                raise UserError(_('The photo could not be read.'))
         reasons, reason_required = self._reasons(employee)
         if reason_id and int(reason_id) not in [rid for rid, _name in reasons]:
             raise UserError(_('This reason cannot be used now. Please choose another one.'))
@@ -305,7 +313,8 @@ class MobileAttendanceService(models.AbstractModel):
             self.env['ir.attachment'].sudo().create({
                 'name': 'check_out.jpg' if was_checked_in else 'check_in.jpg',
                 'mimetype': 'image/jpeg',
-                'datas': photo,
+                # Odoo 20 no longer takes base64 `datas` when creating an attachment: the bytes go in `raw`.
+                'raw': photo,
                 'res_model': 'hr.attendance',
                 'res_id': attendance.id,
             })

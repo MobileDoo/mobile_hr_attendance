@@ -1,14 +1,17 @@
 {
     'name': 'Mobile Attendances',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.1.1',
     'summary': 'Check in/out from the MobileDoo app with GPS, optional selfie and work areas (geofence)',
     'category': 'Human Resources/Attendances',
     'author': 'MobileDoo',
     'license': 'LGPL-3',
+    'website': 'https://mobiledoo.pages.dev/',
+    'images': ['static/description/banner.png'],
     'depends': ['mobile_connector', 'hr_attendance'],
     'data': [
         'security/ir.access.csv',
         'data/ir_config_parameter.xml',
+        'data/ir_cron.xml',
         'views/res_config_settings_views.xml',
         'views/mobile_attendance_zone_views.xml',
     ],
