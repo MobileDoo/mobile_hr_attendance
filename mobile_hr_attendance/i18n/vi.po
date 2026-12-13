@@ -572,3 +572,31 @@ msgstr "ra ca"
 #, python-format
 msgid "Checked in now"
 msgstr "Đang có mặt"
+
+#. module: mobile_hr_attendance
+#. odoo-python
+#: code:addons/mobile_hr_attendance/models/mobile_attendance_reminder.py:0
+#, python-format
+msgid "You have not checked in"
+msgstr "Bạn chưa chấm công vào"
+
+#. module: mobile_hr_attendance
+#. odoo-python
+#: code:addons/mobile_hr_attendance/models/mobile_attendance_reminder.py:0
+#, python-format
+msgid "Your shift has started. Check in from the app."
+msgstr "Ca làm việc đã bắt đầu. Hãy chấm công vào trên ứng dụng."
+
+#. module: mobile_hr_attendance
+#. odoo-python
+#: code:addons/mobile_hr_attendance/models/mobile_attendance_reminder.py:0
+#, python-format
+msgid "Did you forget to check out?"
+msgstr "Bạn quên chấm công ra?"
+
+#. module: mobile_hr_attendance
+#. odoo-python
+#: code:addons/mobile_hr_attendance/models/mobile_attendance_reminder.py:0
+#, python-format
+msgid "Your shift is over. Check out from the app."
+msgstr "Ca làm việc đã kết thúc. Hãy chấm công ra trên ứng dụng."
